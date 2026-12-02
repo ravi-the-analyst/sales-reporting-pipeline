@@ -1,0 +1,5 @@
+USE SalesDW;
+GO
+ALTER TABLE dw.fact_sales ALTER COLUMN sales  DECIMAL(12,4) NOT NULL;
+ALTER TABLE dw.fact_sales ALTER COLUMN profit DECIMAL(12,4) NOT NULL;
+GO

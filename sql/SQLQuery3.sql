@@ -1,0 +1,1 @@
+SELECT name FROM sys.schemas WHERE name IN ('stg', 'dw');
