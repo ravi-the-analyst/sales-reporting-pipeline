@@ -1,28 +1,16 @@
--- ==============================================================================
 -- 01_schemas.sql
--- Create layered architecture schemas for the Sales Reporting Pipeline:
--- 1. stg  - Staging layer for landing raw ingested data
--- 2. core - Normalized dimension and fact storage
--- 3. rpt  - Reporting and analytics layer for Power BI consumption
--- ==============================================================================
+-- Creates the SalesDW database and the two schemas used by the pipeline.
+--   stg = staging (raw landing table, replaced on every ETL run)
+--   dw  = warehouse (star schema + audit log)
+-- Safe to run more than once.
 
--- Staging Schema
-IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = 'stg')
-BEGIN
-    EXEC('CREATE SCHEMA stg;');
-END
+IF DB_ID('SalesDW') IS NULL
+    CREATE DATABASE SalesDW;
 GO
 
--- Core Dimension & Fact Layer
-IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = 'core')
-BEGIN
-    EXEC('CREATE SCHEMA core;');
-END
+USE SalesDW;
 GO
 
--- Reporting Layer for Views & BI
-IF NOT EXISTS (SELECT * FROM sys.schemas WHERE name = 'rpt')
-BEGIN
-    EXEC('CREATE SCHEMA rpt;');
-END
+IF SCHEMA_ID('stg') IS NULL EXEC('CREATE SCHEMA stg');
+IF SCHEMA_ID('dw')  IS NULL EXEC('CREATE SCHEMA dw');
 GO

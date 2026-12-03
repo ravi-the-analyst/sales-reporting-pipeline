@@ -1,3 +1,8 @@
+-- 04_load_proc.sql
+-- Moves clean rows from stg.stg_sales into the star schema.
+-- Idempotent: dimension rows are added only if missing, fact rows only if line_id is new,
+-- so loading the same file twice adds 0 rows.
+
 USE SalesDW;
 GO
 CREATE OR ALTER PROCEDURE dw.usp_load_sales

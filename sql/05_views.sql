@@ -1,3 +1,6 @@
+-- 05_views.sql
+-- Daily KPI view used by the daily report (etl/daily_job.py).
+
 USE SalesDW;
 GO
 CREATE OR ALTER VIEW dw.vw_daily_kpis AS
@@ -11,5 +14,3 @@ FROM dw.fact_sales f
 JOIN dw.dim_date d ON d.date_key = f.order_date_key
 GROUP BY d.full_date;
 GO
-
-SELECT TOP 5 * FROM dw.vw_daily_kpis ORDER BY full_date DESC;
