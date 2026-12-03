@@ -55,9 +55,9 @@ One fact table at the grain of **one order line**, four dimensions and an audit 
 
 | Sales Overview | Products |
 |---|---|
-| ![Overview](powerbi/screenshot/dashboard_overview.png) | ![Products](powerbi/screenshot/dashboard_products.png) |
+| ![Overview](powerbi/screenshots/dashboard_overview.png) | ![Products](powerbi/screenshots/dashboard_products.png) |
 
-![Data refresh status](powerbi/screenshot/dashboard_status.png)
+![Data refresh status](powerbi/screenshots/dashboard_status.png)
 
 ### Example finding
 
